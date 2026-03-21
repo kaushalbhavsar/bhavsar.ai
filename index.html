@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bhavsar.ai — AI Security Engineering & Consulting</title>
+<meta name="description" content="AI Security Assessments, LLM Security Reviews, and adversarial testing by Dr. Kaushal Bhavsar. Patent-holding AI security engineer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e0c872;
+    --gold-dim: #8a7233;
+    --bg-primary: #08080c;
+    --bg-secondary: #0d0d14;
+    --bg-card: #111119;
+    --bg-card-hover: #171722;
+    --text-primary: #ece9e2;
+    --text-secondary: #8d8d9e;
+    --text-muted: #4e4e63;
+    --border: #1c1c2e;
+    --red-accent: #ff3b3b;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 0.9rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8, 8, 12, 0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo img {
+    height: 38px;
+    width: auto;
+    display: block;
+  }
+
+  .nav-links { display: flex; gap: 2.2rem; }
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  section { padding: 7rem 2.5rem; max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 5rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.65fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3rem, 5.8vw, 4.8rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.8rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin-bottom: 2.8rem;
+    line-height: 1.85;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--gold);
+    color: var(--bg-primary);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1.05rem 2.4rem;
+    transition: all 0.3s;
+  }
+  .hero-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 35px rgba(201,168,76,0.2);
+  }
+  .hero-cta svg { width: 15px; height: 15px; }
+
+  .credential-stack { display: flex; flex-direction: column; gap: 0.85rem; }
+
+  .cred-badge {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 1.35rem 1.6rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    transition: border-color 0.3s, transform 0.3s;
+    animation: fadeSlideUp 0.7s ease both;
+  }
+  .cred-badge:nth-child(1) { animation-delay: 0.15s; }
+  .cred-badge:nth-child(2) { animation-delay: 0.3s; }
+  .cred-badge:nth-child(3) { animation-delay: 0.45s; }
+  .cred-badge:nth-child(4) { animation-delay: 0.6s; }
+  .cred-badge:hover { border-color: var(--gold-dim); transform: translateX(5px); }
+
+  .cred-number {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 68px;
+  }
+
+  .cred-detail {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .cred-detail strong {
+    display: block;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 0.1rem;
+  }
+
+  .threat-banner {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.2rem 0;
+    overflow: hidden;
+  }
+  .threat-scroll {
+    display: flex;
+    gap: 3rem;
+    animation: scroll 28s linear infinite;
+    width: max-content;
+  }
+  .threat-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .threat-item .dot {
+    width: 5px; height: 5px;
+    background: var(--red-accent);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 2.4rem 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .service-card:hover {
+    border-color: var(--gold-dim);
+    transform: translateY(-3px);
+    background: var(--bg-card-hover);
+  }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--gold);
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.13);
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 1.4rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .service-card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card p {
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    font-weight: 400;
+  }
+
+  .service-card .price {
+    margin-top: 1.4rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.04em;
+  }
+
+  .videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.3rem;
+    margin-top: 3rem;
+  }
+
+  .video-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .video-card:hover {
+    border-color: var(--gold-dim);
+    transform: translateY(-3px);
+  }
+
+  .video-embed {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: #000;
+  }
+  .video-embed iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  .video-info { padding: 1.2rem 1.4rem; }
+  .video-info h4 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+  }
+  .video-info p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .cta-section {
+    text-align: center;
+    padding: 8rem 2.5rem;
+    position: relative;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cta-section .section-title {
+    max-width: 580px;
+    margin: 0 auto 1rem;
+  }
+  .cta-section .section-title em { font-style: italic; color: var(--gold); }
+
+  .cta-sub {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  .cta-email {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1rem;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-dim);
+    padding-bottom: 3px;
+    transition: all 0.3s;
+  }
+  .cta-email:hover { color: var(--gold-light); border-color: var(--gold-light); }
+
+  .social-row {
+    display: flex;
+    justify-content: center;
+    gap: 2.2rem;
+    margin-top: 2rem;
+  }
+  .social-row a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .social-row a:hover { color: var(--gold); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  footer p {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .credential-stack { flex-direction: row; flex-wrap: wrap; }
+    .cred-badge { flex: 1 1 45%; }
+    .services-grid { grid-template-columns: 1fr; }
+    nav { padding: 0.8rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .nav-links a { font-size: 0.62rem; }
+    section { padding: 5rem 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .credential-stack { flex-direction: column; }
+    .cred-badge { flex: 1 1 100%; }
+    .videos-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="https://bhavsar.ai/wp-content/uploads/2025/06/cropped-bhavsar.ai_-127x96.png" alt="bhavsar.ai">
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#videos">Videos</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <h1>Securing AI<br>Before It Ships.<br><em>Not After It Breaks.</em></h1>
+      <p class="hero-sub">AI security assessments, LLM red-teaming, and adversarial testing — from a patent-holding engineer who builds defenses at scale.</p>
+      <a href="#contact" class="hero-cta">
+        Book a Security Review
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="credential-stack">
+      <div class="cred-badge">
+        <div class="cred-number">PhD</div>
+        <div class="cred-detail"><strong>Computer Science</strong>Insider Threat Detection &amp; Behavioral AI</div>
+      </div>
+      <div class="cred-badge">
+        <div class="cred-number">US Patent</div>
+        <div class="cred-detail"><strong>#12361127 B1</strong>AI-based Malware Detection System</div>
+      </div>
+      <div class="cred-badge">
+        <div class="cred-number">114+</div>
+        <div class="cred-detail"><strong>Research Citations</strong>Published across cybersecurity &amp; AI</div>
+      </div>
+      <div class="cred-badge">
+        <div class="cred-number">2</div>
+        <div class="cred-detail"><strong>Published Books</strong>Cybersecurity domain authorship</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="threat-banner">
+  <div class="threat-scroll">
+    <div class="threat-item"><span class="dot"></span>Prompt Injection</div>
+    <div class="threat-item"><span class="dot"></span>Model Exfiltration</div>
+    <div class="threat-item"><span class="dot"></span>Training Data Poisoning</div>
+    <div class="threat-item"><span class="dot"></span>Jailbreak Attacks</div>
+    <div class="threat-item"><span class="dot"></span>PII Leakage via LLMs</div>
+    <div class="threat-item"><span class="dot"></span>Adversarial Inputs</div>
+    <div class="threat-item"><span class="dot"></span>Supply Chain Compromise</div>
+    <div class="threat-item"><span class="dot"></span>RAG Poisoning</div>
+    <div class="threat-item"><span class="dot"></span>Prompt Injection</div>
+    <div class="threat-item"><span class="dot"></span>Model Exfiltration</div>
+    <div class="threat-item"><span class="dot"></span>Training Data Poisoning</div>
+    <div class="threat-item"><span class="dot"></span>Jailbreak Attacks</div>
+    <div class="threat-item"><span class="dot"></span>PII Leakage via LLMs</div>
+    <div class="threat-item"><span class="dot"></span>Adversarial Inputs</div>
+    <div class="threat-item"><span class="dot"></span>Supply Chain Compromise</div>
+    <div class="threat-item"><span class="dot"></span>RAG Poisoning</div>
+  </div>
+</div>
+
+<section id="services" class="fade-in">
+  <div class="section-label">What I Do</div>
+  <h2 class="section-title">AI Security Services</h2>
+  <p style="color: var(--text-secondary); max-width: 580px; font-size: 0.95rem;">Every engagement is hands-on — direct work, no junior hand-offs. Enterprise rigor with startup speed.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-tag">01 — Assess</div>
+      <h3>AI Security Assessment</h3>
+      <p>End-to-end security evaluation of your AI/ML pipeline — from training infrastructure to inference endpoints. Covers OWASP ML Top 10, model access controls, and data governance gaps.</p>
+      <div class="price">Custom scoping based on architecture</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-tag">02 — Red Team</div>
+      <h3>LLM Security Review</h3>
+      <p>Adversarial testing of your LLM integrations — prompt injection, jailbreak resilience, system prompt extraction, tool-use abuse, and output manipulation vectors.</p>
+      <div class="price">Engagement starts at discovery call</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-tag">03 — Architect</div>
+      <h3>Secure AI Architecture</h3>
+      <p>Design-phase consulting for teams building AI-native products. Threat modeling, guardrail architecture, monitoring strategy, and compliance alignment (NIST AI RMF, EU AI Act).</p>
+      <div class="price">Retainer or project-based</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-tag">04 — Train</div>
+      <h3>AI Security Training</h3>
+      <p>Workshops and cohort programs for engineering and security teams. Hands-on labs covering real-world attack chains against AI systems, defense patterns, and secure development practices.</p>
+      <div class="price">Corporate &amp; cohort programs available</div>
+    </div>
+  </div>
+</section>
+
+<section id="videos" class="fade-in">
+  <div class="section-label">Watch &amp; Learn</div>
+  <h2 class="section-title">Latest Videos</h2>
+  <p style="color: var(--text-secondary); max-width: 520px; font-size: 0.95rem;">Breakdowns, tutorials, and deep dives on AI security, Python, and adversarial ML.</p>
+
+  <div class="videos-grid">
+    <!-- VIDEO 1 — Replace VIDEO_ID_1 with your YouTube video ID -->
+    <div class="video-card">
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" title="Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <h4>Video Title Goes Here</h4>
+        <p>Topic or description</p>
+      </div>
+    </div>
+
+    <!-- VIDEO 2 -->
+    <div class="video-card">
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" title="Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <h4>Video Title Goes Here</h4>
+        <p>Topic or description</p>
+      </div>
+    </div>
+
+    <!-- VIDEO 3 -->
+    <div class="video-card">
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_3" title="Video 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-info">
+        <h4>Video Title Goes Here</h4>
+        <p>Topic or description</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="cta-section fade-in">
+  <div class="section-label" style="justify-content: center;">Get In Touch</div>
+  <h2 class="section-title">Your AI is live.<br>Is it <em>secure?</em></h2>
+  <p class="cta-sub">Let's find out before someone else does. Reach out for a scoping call — no templated proposals, just direct answers.</p>
+  <a href="mailto:hello@bhavsar.ai" class="cta-email">hello@bhavsar.ai</a>
+  <div class="social-row">
+    <a href="https://linkedin.com/in/kaushalbhavsar" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://youtube.com/@bhavsarai" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://twitter.com/yourhandle" target="_blank" rel="noopener">X / Twitter</a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 bhavsar.ai — Dr. Kaushal Bhavsar</p>
+  <p>Ahmedabad, India</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
